@@ -48,7 +48,7 @@
     $('keys-count').textContent = stats.activeApiKeys ?? 0;
     renderAnalytics(data.analytics || {});
     try { await loadSubadmins(); } catch(error) { $('subadmin-status').textContent=error.message || 'Unable to load subadmin accounts.'; }
-    showOwnerPage('performance-panel');
+    showOwnerPage('dashboard-home');
   }
   async function loadSubadmins() {
     const {data:{session}} = await client.auth.getSession();
@@ -115,27 +115,19 @@
   function showOwnerPage(targetId) {
     const welcome = document.querySelector('.welcome');
     const stats = document.querySelector('.stats-grid');
-    const performance = $('performance-panel');
     const countries = $('country-performance-card');
     const apps = $('app-performance-card');
     const management = $('management-panel');
     const controls = $('country-controls-panel');
-    [welcome, stats, performance, management, controls].forEach(node => { if (node) node.hidden = true; });
-    countries.hidden = true;
-    apps.hidden = true;
-    performance.querySelector('.performance-intro').hidden = true;
+    [welcome, stats, countries, apps, management, controls].forEach(node => { if (node) node.hidden = true; });
 
-    if (targetId === 'performance-panel') {
+    if (targetId === 'dashboard-home') {
       welcome.hidden = false;
       stats.hidden = false;
-      performance.hidden = false;
-      performance.querySelector('.performance-intro').hidden = false;
+    } else if (targetId === 'country-performance-card') {
       countries.hidden = false;
+    } else if (targetId === 'app-performance-card') {
       apps.hidden = false;
-    } else if (targetId === 'country-performance-card' || targetId === 'app-performance-card') {
-      performance.hidden = false;
-      if (targetId === 'country-performance-card') countries.hidden = false;
-      else apps.hidden = false;
     } else if (targetId === 'management-panel') {
       management.hidden = false;
     } else if (targetId === 'country-controls-panel') {
