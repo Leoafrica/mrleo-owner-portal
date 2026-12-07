@@ -240,7 +240,6 @@
       management.hidden = false;
     } else if (targetId === 'country-controls-panel') {
       controls.hidden = false;
-    }
     } else if (['customers-panel','withdrawals-panel','numbers-panel','keys-panel','announcements-panel'].includes(targetId)) {
       $(targetId).hidden = false;
     }
