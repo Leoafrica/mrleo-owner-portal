@@ -41,14 +41,19 @@
     netflix:['netflix','E50914']
   };
   const appAliases = {'facebook messenger':'messenger','twitter / x':'x','x (twitter)':'x','tik tok':'tiktok'};
+  function appShortLabel(name) {
+    const words = String(name || 'App').trim().split(/\\s+/).filter(Boolean);
+    const label = words.length > 1 ? words.slice(0,2).map(word => word.charAt(0)).join('') : (words[0] || 'App').slice(0,2);
+    return escapeText(label.toUpperCase());
+  }
   function appLogo(name) {
     const key = String(name || '').trim().toLowerCase();
     const normalized = appAliases[key] || key;
     const entry = appLogos[normalized];
-    const initial = escapeText((String(name || 'A').trim().charAt(0) || 'A').toUpperCase());
-    if (!entry) return '<span class="app-logo-fallback" aria-label="'+escapeText(String(name || 'App'))+'">'+initial+'</span>';
+    const shortLabel = appShortLabel(name);
+    if (!entry) return '<span class="app-logo-text" aria-label="'+escapeText(String(name || 'App'))+'">'+shortLabel+'</span>';
     const [slug,color] = entry;
-    return '<span class="app-logo-wrap"><img class="app-logo" src="https://cdn.simpleicons.org/'+slug+'/'+color+'" alt="'+escapeText(String(name || 'App'))+' logo" loading="lazy" onerror="this.parentElement.classList.add(\'icon-failed\')"><span class="app-logo-fallback" aria-hidden="true">'+initial+'</span></span>';
+    return '<span class="app-logo-wrap"><img class="app-logo" src="https://cdn.simpleicons.org/'+slug+'/'+color+'" alt="'+escapeText(String(name || 'App'))+' logo" loading="lazy" onerror="this.parentElement.classList.add(\'icon-failed\')"><span class="app-logo-fallback" aria-hidden="true">'+shortLabel+'</span></span>';
   }
   function renderAnalytics(analytics = {}) {
     const countries = analytics.countries || [];
