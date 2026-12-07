@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071b16">
+  <meta name="description" content="Private MRLEO DIGITAL owner management portal">
+  <title>Owner Portal | MRLEO DIGITAL</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <section id="login-view" class="login-wrap">
+      <div class="brand-mark">M</div>
+      <p class="eyebrow">MRLEO DIGITAL</p>
+      <h1>Owner Portal</h1>
+      <p class="muted">Private platform management. Sign in with your authorized owner account.</p>
+      <form id="login-form" class="panel login-panel">
+        <label for="email">Owner email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <button class="primary" type="submit" id="login-button">Sign in securely</button>
+        <div class="or"><span>OR</span></div>
+        <button class="secondary" type="button" id="google-button">Continue with Google</button>
+        <p id="login-error" class="error" role="alert"></p>
+      </form>
+      <p class="footnote"><span class="lock">●</span> Access is restricted to accounts authorized as Owner.</p>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <header class="topbar">
+        <div class="brand"><div class="brand-mark small">M</div><div><strong>MRLEO DIGITAL</strong><small>OWNER CONTROL CENTRE</small></div></div>
+        <button id="signout-button" class="secondary compact">Sign out</button>
+      </header>
+      <div class="welcome">
+        <div><p class="eyebrow">MANAGEMENT OVERVIEW</p><h1>Good to see you, <span id="owner-name">Owner</span></h1><p class="muted" id="owner-email"></p></div>
+        <span class="secure-pill">● Secure owner session</span>
+      </div>
+      <div id="dashboard-error" class="error banner" role="alert"></div>
+      <section class="stats-grid" aria-label="Platform statistics">
+        <article class="stat"><span>Registered users</span><strong id="users-count">—</strong><small>Customer accounts</small></article>
+        <article class="stat"><span>Assigned numbers</span><strong id="numbers-count">—</strong><small>Number assignments</small></article>
+        <article class="stat"><span>Wallet transactions</span><strong id="transactions-count">—</strong><small>Recorded transactions</small></article>
+        <article class="stat"><span>Pending withdrawals</span><strong id="withdrawals-count">—</strong><small>Awaiting review</small></article>
+        <article class="stat"><span>Administrators</span><strong id="admins-count">—</strong><small>Management accounts</small></article>
+        <article class="stat"><span>Active API keys</span><strong id="keys-count">—</strong><small>Developer access</small></article>
+      </section>
+      <section class="panel next-panel"><div><p class="eyebrow">NEXT MODULES</p><h2>Management tools</h2><p class="muted">These sections will be enabled in stages with server-side role checks and audit logging.</p></div>
+        <div class="module-list"><div><b>Users & accounts</b><span>Search, account status and user support</span></div><div><b>Admins & agents</b><span>Role assignment and permissions</span></div><div><b>Finance oversight</b><span>Deposits, withdrawals and wallet audit</span></div><div><b>System monitoring</b><span>API health, OTP activity and audit logs</span></div></div>
+      </section>
+      <footer>MRLEO DIGITAL · Private management portal</footer>
+    </section>
+  </main>
+</body>
+</html>
