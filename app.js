@@ -20,7 +20,8 @@
     $('app-performance').innerHTML = apps.length ? apps.slice(0,10).map((item,i) =>
       '<div><b>'+(i+1)+'. '+escapeText(item.app)+'</b><span>'+Number(item.uses_30d||0)+' activity events</span></div>'
     ).join('') : '<div class="muted">No app activity recorded yet.</div>';
-    $('country-controls').innerHTML = countries.length ? countries.map(item =>
+    const controls = analytics.countryControls || countries;
+    $('country-controls').innerHTML = controls.length ? controls.map(item =>
       '<div class="country-control-row"><div><b>'+escapeText(item.country_name)+'</b><span>'+Number(item.range_count||0)+' ranges · '+Number(item.uses_30d||0)+' recent events</span></div><button class="country-toggle '+(item.enabled?'enabled':'disabled')+'" data-country="'+escapeText(item.country_code)+'" data-name="'+escapeText(item.country_name)+'" data-enabled="'+String(item.enabled)+'">'+(item.enabled?'Accepting':'Stopped')+'</button></div>'
     ).join('') : '<div class="muted">No country ranges were returned by the provider.</div>';
   }
