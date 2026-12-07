@@ -10,6 +10,24 @@
   const setError = (id, message) => { $(id).textContent = message || ''; };
   const showLogin = () => { loginView.hidden = false; dashboardView.hidden = true; };
   const showDashboard = () => { loginView.hidden = true; dashboardView.hidden = false; };
+
+  function renderAnalytics(analytics = {}) {
+    const countries = analytics.countries || [];
+    const apps = analytics.apps || [];
+    $('country-performance').innerHTML = countries.length ? countries.slice(0,10).map((item,i) =>
+      '<div><b>'+(i+1)+'. '+escapeText(item.country_name)+'</b><span>'+Number(item.uses_30d||0)+' activity events · '+Number(item.apps||0)+' apps</span></div>'
+    ).join('') : '<div class="muted">No country activity recorded yet.</div>';
+    $('app-performance').innerHTML = apps.length ? apps.slice(0,10).map((item,i) =>
+      '<div><b>'+(i+1)+'. '+escapeText(item.app)+'</b><span>'+Number(item.uses_30d||0)+' activity events</span></div>'
+    ).join('') : '<div class="muted">No app activity recorded yet.</div>';
+    $('country-controls').innerHTML = countries.length ? countries.map(item =>
+      '<div class="country-control-row"><div><b>'+escapeText(item.country_name)+'</b><span>'+Number(item.range_count||0)+' ranges · '+Number(item.uses_30d||0)+' recent events</span></div><button class="country-toggle '+(item.enabled?'enabled':'disabled')+'" data-country="'+escapeText(item.country_code)+'" data-name="'+escapeText(item.country_name)+'" data-enabled="'+String(item.enabled)+'">'+(item.enabled?'Accepting':'Stopped')+'</button></div>'
+    ).join('') : '<div class="muted">No country ranges were returned by the provider.</div>';
+  }
+  function escapeText(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+
   async function loadDashboard(session) {
     const response = await fetch(API_URL, {
       method: 'POST',
@@ -27,6 +45,7 @@
     $('withdrawals-count').textContent = stats.pendingWithdrawals ?? 0;
     $('admins-count').textContent = stats.administrators ?? 0;
     $('keys-count').textContent = stats.activeApiKeys ?? 0;
+    renderAnalytics(data.analytics || {});
   }
   async function enter(session) {
     setError('login-error', '');
@@ -53,6 +72,21 @@
     setError('login-error', '');
     const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin } });
     if (error) setError('login-error', error.message);
+  });
+  $('country-controls').addEventListener('click', async event => {
+    const button=event.target.closest('[data-country]');
+    if(!button) return;
+    const next=button.dataset.enabled!=='true';
+    button.disabled=true;
+    $('country-action-status').textContent='Saving country setting…';
+    try {
+      const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+(await client.auth.getSession()).data.session.access_token},body:JSON.stringify({action:'setCountryAvailability',country_code:button.dataset.country,country_name:button.dataset.name,enabled:next})});
+      const result=await response.json();
+      if(!response.ok||!result.ok) throw new Error(result.error||'Unable to save setting.');
+      button.dataset.enabled=String(next);button.textContent=next?'Accepting':'Stopped';button.classList.toggle('enabled',next);button.classList.toggle('disabled',!next);
+      $('country-action-status').textContent=button.dataset.name+(next?' is accepting new numbers.':' has stopped accepting new numbers.');
+    } catch(error) {$('country-action-status').textContent=error.message||'Unable to save country setting.';}
+    finally {button.disabled=false;}
   });
   $('signout-button').addEventListener('click', async () => { await client.auth.signOut(); showLogin(); });
   client.auth.onAuthStateChange((event, session) => {
