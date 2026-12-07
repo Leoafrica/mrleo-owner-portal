@@ -49,6 +49,7 @@
         <article class="stat"><span>Pending withdrawals</span><strong id="withdrawals-count">—</strong><small>Awaiting review</small></article>
         <article class="stat"><span>Administrators</span><strong id="admins-count">—</strong><small>Management accounts</small></article>
         <article class="stat"><span>Active API keys</span><strong id="keys-count">—</strong><small>Developer access</small></article>
+        <article class="stat"><span>Registered agents</span><strong id="agents-count">—</strong><small>Agent accounts</small></article>
       </section>
       <section class="panel next-panel performance-card" id="country-performance-card" aria-labelledby="best-countries-title">
         <div><h2 id="best-countries-title">Best countries</h2><p class="muted">Top countries by activity</p></div>
@@ -74,6 +75,17 @@
             <div><h3 id="platform-settings-title">Platform settings</h3><p class="muted">Control which countries can accept new number requests.</p></div>
             <div class="setting-link"><div><b>Country availability</b><span>Enable or stop countries for new assignments</span></div><button class="secondary compact" type="button" data-target="country-controls-panel">Open settings</button></div>
             <div class="setting-note"><b>Owner security</b><span>Only owner-authorized sessions can access these controls. Changes are validated by the server.</span></div>
+          </section>
+          <section class="management-card agent-management-card" aria-labelledby="agent-management-title">
+            <div class="management-card-head"><div><h3 id="agent-management-title">Agent management</h3><p class="muted">Register agents and control their access to assigned customers.</p></div><span class="management-count" id="agent-count">—</span></div>
+            <form id="agent-form" class="subadmin-form">
+              <label for="agent-name">Agent full name</label>
+              <input id="agent-name" type="text" minlength="2" maxlength="80" placeholder="Agent's full name" required>
+              <label for="agent-email">Agent email address</label>
+              <div class="subadmin-form-row"><input id="agent-email" type="email" placeholder="agent@example.com" required><button class="primary compact" id="add-agent-button" type="submit">Add agent</button></div>
+            </form>
+            <p id="agent-status" class="muted" role="status">Agents can activate their portal account using the registered email address.</p>
+            <div id="agent-list" class="subadmin-list"><div class="muted">Loading agent accounts…</div></div>
           </section>
         </div>
       </section>
