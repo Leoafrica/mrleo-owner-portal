@@ -111,20 +111,45 @@
     try { await ownerAction({action:'removeSubadmin',email}); $('subadmin-status').textContent='Subadmin access removed for '+email+'.'; await loadSubadmins(); }
     catch(error) { $('subadmin-status').textContent=error.message || 'Unable to remove subadmin.'; button.disabled=false; }
   });
+  function showOwnerPage(targetId) {
+    const welcome = document.querySelector('.welcome');
+    const stats = document.querySelector('.stats-grid');
+    const performance = $('performance-panel');
+    const countries = $('country-performance-card');
+    const apps = $('app-performance-card');
+    const management = $('management-panel');
+    const controls = $('country-controls-panel');
+    [welcome, stats, performance, management, controls].forEach(node => { if (node) node.hidden = true; });
+    countries.hidden = true;
+    apps.hidden = true;
+    performance.querySelector('.performance-intro').hidden = true;
+
+    if (targetId === 'performance-panel') {
+      welcome.hidden = false;
+      stats.hidden = false;
+      performance.hidden = false;
+      performance.querySelector('.performance-intro').hidden = false;
+      countries.hidden = false;
+      apps.hidden = false;
+    } else if (targetId === 'country-performance-card' || targetId === 'app-performance-card') {
+      performance.hidden = false;
+      if (targetId === 'country-performance-card') countries.hidden = false;
+      else apps.hidden = false;
+    } else if (targetId === 'management-panel') {
+      management.hidden = false;
+    } else if (targetId === 'country-controls-panel') {
+      controls.hidden = false;
+    }
+    ownerDrawer.querySelectorAll('nav [data-target]').forEach(item => {
+      const active = item.dataset.target === targetId;
+      item.classList.toggle('active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{
-    const target=$(button.dataset.target);
-    if(target){
-      target.scrollIntoView({behavior:'smooth',block:'start'});
-      target.classList.add('section-focus');
-      setTimeout(()=>target.classList.remove('section-focus'),900);
-    }
-    if(button.closest('.owner-drawer')){
-      ownerDrawer.querySelectorAll('nav [data-target]').forEach(item=>{
-        item.classList.toggle('active',item===button);
-        if(item===button) item.setAttribute('aria-current','location');
-        else item.removeAttribute('aria-current');
-      });
-    }
+    showOwnerPage(button.dataset.target);
     closeOwnerMenu();
   }));
   $('country-controls').addEventListener('click', async event => {
