@@ -48,3 +48,9 @@ body{background:#f4f6fa;color:#182230}.shell{width:100%;max-width:none;margin:0;
 #app-performance-card .module-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #app-performance-card .module-list>div{min-width:0;min-height:88px;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:360px){#app-performance-card .module-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#app-performance-card .module-list>div{padding:11px}}
+
+
+/* Best Countries: match the two-column card layout used by Best Apps. */
+#country-performance-card .module-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#country-performance-card .module-list>div{min-width:0;min-height:88px;display:flex;flex-direction:column;justify-content:center}
+@media(max-width:360px){#country-performance-card .module-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#country-performance-card .module-list>div{padding:11px}}
