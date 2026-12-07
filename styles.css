@@ -22,3 +22,77 @@ button,input{font:inherit}.shell{width:min(1120px,100%);margin:auto;padding:28px
 .performance-card .module-list{grid-template-columns:1fr;margin-top:15px}
 .performance-card .module-list div{min-width:0}
 @media(max-width:700px){.performance-grid{grid-template-columns:1fr}.performance-card{padding:16px}}
+
+
+/* Owner console: consistent professional admin layout */
+:root{font-family:'DM Sans',Arial,sans-serif;color:#182230;background:#f4f6fa}
+body{background:#f4f6fa;color:#182230}
+.shell{width:100%;max-width:none;margin:0;padding:0 30px 40px}
+.panel,.stat{background:#fff;border:1px solid #e7ecf2;border-radius:15px;box-shadow:0 5px 20px rgba(20,35,55,.045)}
+.brand-mark{background:#172840;color:#fff;box-shadow:none}
+.eyebrow{color:#6c7c91;letter-spacing:1.5px}
+.muted{color:#778397}
+.topbar{border-bottom:1px solid #e5eaf0;padding:18px 0}
+.brand strong{color:#172840;letter-spacing:.3px}
+.brand small{color:#74849a}
+.secondary{background:#fff;color:#26364c;border:1px solid #dce3ec}
+.owner-menu-toggle{background:#fff;border-color:#dce3ec}
+.owner-menu-toggle span{background:#172840}
+.welcome{padding:32px 0 24px}
+.welcome h1{color:#172840}
+.secure-pill{color:#28744a;background:#eaf5ee;border:1px solid #d5eadc}
+.stats-grid{gap:14px}
+.stat{padding:20px}
+.stat span,.stat small{color:#778397}
+.stat strong{color:#172840}
+.next-panel{padding:22px;margin-top:18px}
+.performance-card{background:#f9fbfd;border-color:#e6ebf1}
+.performance-card h2,.next-panel h2{color:#172840}
+.module-list div{background:#fff;border-color:#e6ebf1}
+.module-list b{color:#26364c}
+.module-list span{color:#78869a}
+.country-control-row{background:#fff;border-color:#e6ebf1}
+.country-control-row b{color:#26364c}
+.country-control-row span{color:#78869a}
+.country-toggle.enabled{background:#eaf5ee;color:#28744a;border-color:#d5eadc}
+.country-toggle.disabled{background:#fff0ef;color:#a8423d;border-color:#f0d5d2}
+footer{color:#8995a5}
+
+/* Permanent navigation on desktop; drawer only on smaller screens */
+@media(min-width:901px){
+  .shell{padding:0 34px 40px 286px}
+  .owner-drawer{position:fixed;z-index:30;inset:0 auto 0 0;width:254px;height:100vh;padding:25px 18px;background:#142238;border:0;border-right:1px solid #24364f;border-radius:0;box-shadow:none;transform:none;transition:none}
+  .drawer-heading{border-bottom:1px solid #2a3b52}
+  .drawer-heading strong{color:#e8eef6}
+  .drawer-heading .brand-mark{background:#fff;color:#142238}
+  .drawer-heading button{display:none}
+  .owner-drawer nav{gap:5px}
+  .owner-drawer nav button{color:#c1ccda;border:1px solid transparent;border-radius:10px;padding:12px 13px}
+  .owner-drawer nav button:hover,.owner-drawer nav button:focus{background:#263a55;color:#fff}
+  .drawer-foot{color:#aebbd0;border-color:#2a3b52}
+  .owner-menu-toggle{display:none}
+  .owner-menu-backdrop{display:none!important}
+  #dashboard-view>.topbar,#dashboard-view>.welcome,#dashboard-view>.error,#dashboard-view>.stats-grid,#dashboard-view>.next-panel,#dashboard-view>footer{max-width:1450px}
+  .topbar{margin-left:0}
+}
+@media(max-width:900px){
+  .shell{padding:0 20px 34px}
+  .owner-drawer{position:fixed;z-index:81;inset:0 auto 0 0;width:min(310px,86vw);height:100dvh;padding:22px 18px;background:#142238;border:0;border-right:1px solid #2a3b52;border-radius:0;box-shadow:22px 0 55px #07142635;transform:translateX(-110%);transition:transform .24s ease}
+  .owner-drawer.open{transform:translateX(0)}
+  .drawer-heading{border-color:#2a3b52}
+  .drawer-heading strong{color:#e8eef6}
+  .drawer-heading .brand-mark{background:#fff;color:#142238}
+  .drawer-heading button{color:#fff}
+  .owner-drawer nav button{color:#d7e0ec}
+  .owner-drawer nav button:hover{background:#263a55;color:#fff}
+  .drawer-foot{color:#aebbd0;border-color:#2a3b52}
+}
+@media(max-width:700px){
+  .shell{padding:0 15px 30px}
+  .topbar{padding:14px 0}
+  .welcome{padding:25px 0 20px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .next-panel{padding:17px}
+  .performance-grid{grid-template-columns:1fr}
+  .performance-card{padding:16px}
+}
