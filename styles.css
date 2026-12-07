@@ -99,3 +99,32 @@ footer{color:#8995a5}
 
 
 @media(min-width:901px){.shell:has(#login-view:not([hidden])){padding-left:30px}}
+
+
+/* Management tools and dashboard section navigation */
+#performance-panel,#country-performance-card,#app-performance-card,#country-controls-panel,#management-panel{scroll-margin-top:28px}
+.next-panel{transition:box-shadow .2s ease,border-color .2s ease}
+.section-focus{border-color:#91a6bd!important;box-shadow:0 0 0 3px rgba(71,107,157,.12),0 8px 26px rgba(20,35,55,.07)!important}
+.management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.management-card{min-width:0;padding:20px;background:#f9fbfd;border:1px solid #e6ebf1;border-radius:14px}
+.management-card h3{margin:0 0 7px;color:#172840;font-size:16px}
+.management-card .muted{font-size:13px}
+.management-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.management-count{display:grid;place-items:center;min-width:34px;height:34px;padding:0 9px;border-radius:10px;background:#e9eff6;color:#263c58;font-weight:800}
+.subadmin-form{margin-top:18px}
+.subadmin-form label{color:#43536a}
+.subadmin-form-row{display:flex;gap:9px;align-items:center}
+.subadmin-form-row input{margin:0;min-width:0;flex:1;background:#fff;border-color:#dce3ec;color:#182230}
+.primary.compact{width:auto;white-space:nowrap;margin:0;padding:12px 14px}
+.subadmin-list{display:grid;gap:9px;margin-top:14px}
+.subadmin-row,.setting-link,.setting-note{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;background:#fff;border:1px solid #e6ebf1;border-radius:11px}
+.subadmin-row b,.subadmin-row span,.setting-link b,.setting-link span,.setting-note b,.setting-note span{display:block;overflow-wrap:anywhere}
+.subadmin-row b,.setting-link b,.setting-note b{font-size:13px;color:#26364c}
+.subadmin-row span,.setting-link span,.setting-note span{font-size:11px;color:#7b899b;margin-top:4px}
+.remove-subadmin{background:#fff0ef;color:#a8423d;border:1px solid #f0d5d2;padding:8px 10px;font-size:11px;white-space:nowrap}
+.setting-link{margin-top:18px}
+.setting-link .secondary{white-space:nowrap}
+.setting-note{display:block;margin-top:10px;background:#f3f6fa}
+.empty-state{padding:18px;text-align:center;background:#fff;border:1px dashed #dce3ec;border-radius:11px;color:#8491a2;font-size:12px}
+#subadmin-status{min-height:18px;margin-top:10px;font-size:12px}
+@media(max-width:700px){.management-grid{grid-template-columns:1fr}.management-card{padding:16px}.subadmin-form-row{align-items:stretch;flex-direction:column}.subadmin-form-row .primary{width:100%}.subadmin-row{align-items:flex-start;flex-direction:column}.remove-subadmin{width:100%}.setting-link{align-items:flex-start;flex-direction:column}.setting-link button{width:100%}}
