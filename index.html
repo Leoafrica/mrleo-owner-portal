@@ -87,6 +87,15 @@
             <p id="agent-status" class="muted" role="status">Agents can activate their portal account using the registered email address.</p>
             <div id="agent-list" class="subadmin-list"><div class="muted">Loading agent accounts…</div></div>
           </section>
+          <section class="management-card agent-assignment-card" aria-labelledby="agent-assignment-title">
+            <div><h3 id="agent-assignment-title">Customer assignment</h3><p class="muted">Only the owner can move a customer to another active agent.</p></div>
+            <label for="assignment-customer">Customer account</label>
+            <select id="assignment-customer"><option value="">Loading customers…</option></select>
+            <label for="assignment-agent">Assign to agent</label>
+            <select id="assignment-agent"><option value="">Loading agents…</option></select>
+            <button class="secondary compact" type="button" id="reassign-customer-button">Update assignment</button>
+            <p id="assignment-status" class="muted" role="status"></p>
+          </section>
         </div>
       </section>
       <section class="panel next-panel" id="country-controls-panel">
