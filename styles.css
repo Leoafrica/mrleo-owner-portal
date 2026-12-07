@@ -78,3 +78,6 @@ body{background:#f4f6fa;color:#182230}.shell{width:100%;max-width:none;margin:0;
 .app-logo-wrap.icon-failed .app-logo-fallback{display:grid}
 .app-analytics-item{gap:12px}
 .country-analytics-item{gap:12px}
+
+/* Short-name badge for services without a recognised brand logo */
+.app-logo-text{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:#e9eff6;border:1px solid #e0e7f0;color:#263c58;font-size:14px;font-weight:800;letter-spacing:.3px;box-shadow:0 2px 6px rgba(15,23,42,.06)}
