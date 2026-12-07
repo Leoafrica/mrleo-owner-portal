@@ -1,6 +1,6 @@
 (() => {
   const SUPABASE_URL = 'https://boroytbohktoelzsaefh.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_2S0Wvkp_Y-7vI3r_wmnPWQ_4aUo11GM';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJvcm95dGJvaGt0b2VsenNhZWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MjI0NTIsImV4cCI6MjExMTk5ODQ1Mn0.qHpdilygVCoOmXaRyAk61sK9JGjlRofgsfJL2xQGpFg';
   const API_URL = SUPABASE_URL + '/functions/v1/owner-portal-api';
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
