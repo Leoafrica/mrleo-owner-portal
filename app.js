@@ -264,75 +264,7 @@
         list.innerHTML=(d.withdrawals||[]).map(w=>'<article class="owner-row"><div><b>₦'+Number(w.amount).toLocaleString()+' · '+escapeText(w.status)+'</b><span>'+escapeText(w.customer?.full_name||w.customer?.email||w.user_id)+' · '+escapeText(w.method)+'</span><span>'+escapeText(JSON.stringify(w.payout_details||{}))+'</span></div><div class="owner-actions">'+(w.status==='pending'?'<button data-withdraw-id="'+w.id+'" data-withdraw-status="approved">Approve</button><button data-withdraw-id="'+w.id+'" data-withdraw-status="rejected">Reject</button>':'')+(w.status==='approved'?'<button data-withdraw-id="'+w.id+'" data-withdraw-status="paid">Mark paid</button>':'')+'</div></article>').join('')||'<p class="muted">No withdrawal requests found.</p>';
       } else if(target==='agent-payouts-panel'){
         const d=await ownerAction({action:'listAgentPayouts'});
-        list.innerHTML=(d.payouts||[]).map(p=>'<article class="owner-row"><div><b>
-        const d=await ownerAction({action:'listAssignedNumbers'});
-        list.innerHTML=(d.numbers||[]).map(n=>'<article class="owner-row"><div><b>'+escapeText(n.number)+'</b><span>'+escapeText(n.customer?.full_name||n.customer?.email||n.user_id)+' · '+escapeText(n.range)+'</span><span>'+new Date(n.created_at).toLocaleString()+'</span></div><div class="owner-actions"><button data-remove-number="'+n.id+'">Remove assignment</button></div></article>').join('')||'<p class="muted">No assigned numbers found.</p>';
-      } else if(target==='wallet-ledger-panel'){
-        const d=await ownerAction({action:'listWalletTransactions'});
-        list.innerHTML=(d.transactions||[]).map(t=>'<article class="owner-row"><div><b>'+(Number(t.amount)<0?'−':'＋')+'₦'+Math.abs(Number(t.amount)).toLocaleString()+'</b><span>'+escapeText(t.reason||'Wallet transaction')+' · '+escapeText(t.user_id)+'</span><span>'+new Date(t.created_at).toLocaleString()+' · '+escapeText(t.number||'No number linked')+'</span></div></article>').join('')||'<p class="muted">No wallet transactions found.</p>';
-      } else if(target==='keys-panel'){
-        const d=await ownerAction({action:'listApiKeys'});
-        list.innerHTML=(d.keys||[]).map(k=>'<article class="owner-row"><div><b>'+escapeText(k.name)+'</b><span>'+escapeText(k.key_prefix)+' · '+(k.revoked_at?'Revoked':'Active')+'</span><span>Owner user ID: '+escapeText(k.user_id)+' · Created '+new Date(k.created_at).toLocaleDateString()+'</span></div><div class="owner-actions">'+(!k.revoked_at?'<button data-revoke-key="'+k.id+'">Revoke key</button>':'')+'</div></article>').join('')||'<p class="muted">No API keys found.</p>';
-      } else {
-        const d=await ownerAction({action:'listAnnouncements'});
-        list.innerHTML=(d.announcements||[]).map(a=>'<article class="owner-row"><div><b>'+escapeText(a.title)+'</b><span>'+(a.active?'Published':'Inactive')+' · '+new Date(a.created_at).toLocaleDateString()+'</span><span>'+escapeText(a.message)+'</span></div><div class="owner-actions"><button data-delete-announcement="'+a.id+'">Delete</button></div></article>').join('')||'<p class="muted">No announcements yet.</p>';
-      }
-    } catch(error){list.textContent=error.message||'Unable to load this section.';}
-  }
-  document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{
-    showOwnerPage(button.dataset.target);
-    loadOwnerModule(button.dataset.target);
-    closeOwnerMenu();
-  }));
-  document.querySelector('#dashboard-view').addEventListener('click',async event=>{
-    const b=event.target.closest('button'); if(!b)return;
-    try{
-      if(b.dataset.customerEdit){const full_name=prompt('Customer full name:',b.dataset.customerName||'');if(full_name===null)return;const username=prompt('Username (leave blank to clear):',b.dataset.customerUsername||'');if(username===null)return;const phone_number=prompt('Phone number (leave blank to clear):',b.dataset.customerPhone||'');if(phone_number===null)return;const country_code=prompt('Two-letter country code (e.g. NG):',b.dataset.customerCountry||'');if(country_code===null)return;await ownerAction({action:'updateCustomer',user_id:b.dataset.customerEdit,full_name,username:username||null,phone_number:phone_number||null,country_code:country_code?country_code.toUpperCase():null});await loadOwnerModule('customers-panel');}
-      else if(b.dataset.customerEdit){const full_name=prompt('Customer full name:',b.dataset.customerName||'');if(full_name===null)return;const username=prompt('Username (leave blank to clear):',b.dataset.customerUsername||'');if(username===null)return;const phone_number=prompt('Phone number (leave blank to clear):',b.dataset.customerPhone||'');if(phone_number===null)return;const country_code=prompt('Two-letter country code (e.g. NG):',b.dataset.customerCountry||'');if(country_code===null)return;await ownerAction({action:'updateCustomer',user_id:b.dataset.customerEdit,full_name,username:username||null,phone_number:phone_number||null,country_code:country_code?country_code.toUpperCase():null});await loadOwnerModule('customers-panel');}
-      else if(b.dataset.customerSuspend){const suspended=b.dataset.suspended!=='true';if(!confirm((suspended?'Suspend':'Reactivate')+' this customer?'))return;b.disabled=true;await ownerAction({action:'setCustomerAccess',user_id:b.dataset.customerSuspend,suspended});await loadOwnerModule('customers-panel');}
-      else if(b.dataset.walletUser){const raw=prompt('Enter wallet adjustment in NGN. Use a negative amount to debit.');if(raw===null)return;const amount=Number(raw);const reason=prompt('Reason for this wallet adjustment:');if(reason===null)return;await ownerAction({action:'adjustWallet',user_id:b.dataset.walletUser,amount,reason});alert('Wallet adjustment recorded.');await loadOwnerModule('customers-panel');}
-      else if(b.dataset.agentPayout){const status=b.dataset.agentPayoutStatus;if(!confirm('Set agent payout to '+status+'?'))return;const owner_note=prompt('Optional note for the agent:')||'';await ownerAction({action:'reviewAgentPayout',payout_id:b.dataset.agentPayout,status,owner_note});await loadOwnerModule('agent-payouts-panel');}
-      else if(b.dataset.withdrawId){const status=b.dataset.withdrawStatus;if(!confirm('Set withdrawal status to '+status+'?'))return;const admin_note=prompt('Optional note for the customer:')||'';await ownerAction({action:'reviewWithdrawal',withdrawal_id:b.dataset.withdrawId,status,admin_note});await loadOwnerModule('withdrawals-panel');}
-      else if(b.dataset.removeNumber){if(!confirm('Remove this assigned number?'))return;await ownerAction({action:'removeAssignedNumber',number_id:b.dataset.removeNumber});await loadOwnerModule('numbers-panel');}
-      else if(b.dataset.revokeKey){if(!confirm('Revoke this API key immediately?'))return;await ownerAction({action:'revokeApiKey',key_id:b.dataset.revokeKey});await loadOwnerModule('keys-panel');}
-      else if(b.dataset.deleteAnnouncement){if(!confirm('Delete this announcement?'))return;await ownerAction({action:'deleteAnnouncement',id:b.dataset.deleteAnnouncement});await loadOwnerModule('announcements-panel');}
-    }catch(error){alert(error.message||'Action could not be completed.');}
-  });
-  $('owner-announcement-form').addEventListener('submit',async event=>{
-    event.preventDefault();const button=event.currentTarget.querySelector('button');button.disabled=true;
-    try{await ownerAction({action:'saveAnnouncement',title:$('owner-announcement-title').value,message:$('owner-announcement-message').value,active:true});event.currentTarget.reset();$('announcements-status').textContent='Announcement published.';await loadOwnerModule('announcements-panel');}
-    catch(error){$('announcements-status').textContent=error.message||'Unable to publish announcement.';}
-    finally{button.disabled=false;}
-  });
-  $('country-controls').addEventListener('click', async event => {
-    const button=event.target.closest('[data-country]');
-    if(!button) return;
-    const next=button.dataset.enabled!=='true';
-    button.disabled=true;
-    $('country-action-status').textContent='Saving country setting…';
-    try {
-      const {data:{session}}=await client.auth.getSession();
-      if(!session) throw new Error('Your session has expired. Please sign in again.');
-      const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action:'setCountryAvailability',country_code:button.dataset.country,country_name:button.dataset.name,enabled:next})});
-      const result=await response.json();
-      if(!response.ok||!result.ok) throw new Error(result.error||'Unable to save setting.');
-      button.dataset.enabled=String(next);button.textContent=next?'Accepting':'Stopped';button.classList.toggle('enabled',next);button.classList.toggle('disabled',!next);
-      $('country-action-status').textContent=button.dataset.name+(next?' is accepting new numbers.':' has stopped accepting new numbers.');
-    } catch(error) {$('country-action-status').textContent=error.message||'Unable to save country setting.';}
-    finally {button.disabled=false;}
-  });
-  const ownerDrawer=$('owner-drawer'), ownerBackdrop=$('owner-menu-backdrop'), ownerToggle=$('owner-menu-toggle');
-  function closeOwnerMenu(){ownerDrawer.classList.remove('open');ownerBackdrop.classList.remove('show');ownerToggle.setAttribute('aria-expanded','false');}
-  ownerToggle.addEventListener('click',()=>{ownerDrawer.classList.toggle('open');ownerBackdrop.classList.toggle('show');ownerToggle.setAttribute('aria-expanded',String(ownerDrawer.classList.contains('open')));});
-  ownerBackdrop.addEventListener('click',closeOwnerMenu);$('owner-menu-close').addEventListener('click',closeOwnerMenu);
-
-  $('signout-button').addEventListener('click', async () => { await client.auth.signOut(); showLogin(); });
-  client.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_IN' && session) enter(session);
-    if (event === 'SIGNED_OUT') { activeSessionUserId = null; showLogin(); }
-  });
-  client.auth.getSession().then(({ data }) => data.session ? enter(data.session) : showLogin());
-})();+Number(p.amount_usd).toFixed(2)+' · '+escapeText(p.status)+'</b><span>'+escapeText(p.agent?.full_name||p.agent?.email||p.agent_id)+' · '+escapeText(p.agent?.email||'')+'</span><span>'+escapeText(p.payout_details)+'</span><span>'+new Date(p.created_at).toLocaleString()+(p.owner_note?' · Note: '+escapeText(p.owner_note):'')+'</span></div><div class="owner-actions">'+(p.status==='pending'?'<button data-agent-payout="'+p.id+'" data-agent-payout-status="approved">Approve</button><button data-agent-payout="'+p.id+'" data-agent-payout-status="rejected">Reject</button>':'')+(p.status==='approved'?'<button data-agent-payout="'+p.id+'" data-agent-payout-status="paid">Mark paid</button>':'')+'</div></article>').join('')||'<p class="muted">No agent payout requests found.</p>';
+        list.innerHTML=(d.payouts||[]).map(p=>'<article class="owner-row"><div><b>'+String.fromCharCode(36)+Number(p.amount_usd).toFixed(2)+' · '+escapeText(p.status)+'</b><span>'+escapeText(p.agent?.full_name||p.agent?.email||p.agent_id)+' · '+escapeText(p.agent?.email||'')+'</span><span>'+escapeText(p.payout_details)+'</span><span>'+new Date(p.created_at).toLocaleString()+(p.owner_note?' · Note: '+escapeText(p.owner_note):'')+'</span></div><div class="owner-actions">'+(p.status==='pending'?'<button data-agent-payout="'+p.id+'" data-agent-payout-status="approved">Approve</button><button data-agent-payout="'+p.id+'" data-agent-payout-status="rejected">Reject</button>':'')+(p.status==='approved'?'<button data-agent-payout="'+p.id+'" data-agent-payout-status="paid">Mark paid</button>':'')+'</div></article>').join('')||'<p class="muted">No agent payout requests found.</p>';
       } else if(target==='numbers-panel'){
         const d=await ownerAction({action:'listAssignedNumbers'});
         list.innerHTML=(d.numbers||[]).map(n=>'<article class="owner-row"><div><b>'+escapeText(n.number)+'</b><span>'+escapeText(n.customer?.full_name||n.customer?.email||n.user_id)+' · '+escapeText(n.range)+'</span><span>'+new Date(n.created_at).toLocaleString()+'</span></div><div class="owner-actions"><button data-remove-number="'+n.id+'">Remove assignment</button></div></article>').join('')||'<p class="muted">No assigned numbers found.</p>';
