@@ -11,27 +11,44 @@
   const showLogin = () => { loginView.hidden = false; dashboardView.hidden = true; };
   const showDashboard = () => { loginView.hidden = true; dashboardView.hidden = false; };
 
+  const countryAliases = {
+    'nigeria':'NG','united states':'US','usa':'US','united kingdom':'GB','uk':'GB',
+    'ghana':'GH','kenya':'KE','south africa':'ZA','india':'IN','canada':'CA',
+    'australia':'AU','germany':'DE','france':'FR','spain':'ES','italy':'IT',
+    'netherlands':'NL','philippines':'PH','indonesia':'ID','pakistan':'PK',
+    'bangladesh':'BD','turkey':'TR','brazil':'BR','mexico':'MX','china':'CN',
+    'japan':'JP','singapore':'SG','united arab emirates':'AE','uae':'AE',
+    'egypt':'EG','cameroon':'CM','ivory coast':'CI','cote d’ivoire':'CI',
+    "cote d'ivoire":'CI','tanzania':'TZ','uganda':'UG','rwanda':'RW',
+    'senegal':'SN','morocco':'MA','ethiopia':'ET'
+  };
   function countryFlag(code, name) {
-    const aliases = {'nigeria':'NG','united states':'US','usa':'US','united kingdom':'GB','uk':'GB','ghana':'GH','kenya':'KE','south africa':'ZA','india':'IN','canada':'CA','australia':'AU','germany':'DE','france':'FR','spain':'ES','italy':'IT','netherlands':'NL','philippines':'PH','indonesia':'ID','pakistan':'PK','bangladesh':'BD','turkey':'TR','brazil':'BR','mexico':'MX','china':'CN','japan':'JP','singapore':'SG','united arab emirates':'AE','uae':'AE','egypt':'EG','cameroon':'CM','ivory coast':'CI','cote d’ivoire':'CI','cote d\'ivoire':'CI','tanzania':'TZ','uganda':'UG','rwanda':'RW','senegal':'SN','morocco':'MA','ethiopia':'ET'};
     let value = String(code || '').trim().toUpperCase();
-    if (!/^[A-Z]{2}$/.test(value)) value = aliases[String(name || '').trim().toLowerCase()] || '';
-    if (!value) return '🌐';
-    return String.fromCodePoint(...[...value].map(ch => 127397 + ch.charCodeAt(0)));
+    if (!/^[A-Z]{2}$/.test(value)) value = countryAliases[String(name || '').trim().toLowerCase()] || '';
+    if (!/^[A-Z]{2}$/.test(value)) return '<span class="flag-fallback" aria-label="Flag unavailable">🌐</span>';
+    const lower = value.toLowerCase();
+    return '<img class="country-flag-image" src="https://flagcdn.com/w80/'+lower+'.png" alt="'+escapeText(String(name || value))+' flag" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;flag-fallback&quot;>🌐</span>\'">';
   }
   const appLogos = {
-    facebook:'facebook', whatsapp:'whatsapp', tiktok:'tiktok', telegram:'telegram',
-    instagram:'instagram', wechat:'wechat', imo:'imo', google:'google',
-    youtube:'youtube', twitter:'x', x:'x', snapchat:'snapchat',
-    discord:'discord', signal:'signal', viber:'viber', line:'line',
-    messenger:'messenger', spotify:'spotify', netflix:'netflix'
+    facebook:['facebook','0866FF'], whatsapp:['whatsapp','25D366'],
+    tiktok:['tiktok','111111'], telegram:['telegram','26A5E4'],
+    instagram:['instagram','E4405F'], wechat:['wechat','07C160'],
+    google:['google','4285F4'], youtube:['youtube','FF0033'],
+    twitter:['x','111111'], x:['x','111111'], snapchat:['snapchat','F5C400'],
+    discord:['discord','5865F2'], signal:['signal','3A76F0'],
+    viber:['viber','7360F2'], line:['line','06C755'],
+    messenger:['messenger','0866FF'], spotify:['spotify','1DB954'],
+    netflix:['netflix','E50914']
   };
+  const appAliases = {'facebook messenger':'messenger','twitter / x':'x','x (twitter)':'x','tik tok':'tiktok'};
   function appLogo(name) {
     const key = String(name || '').trim().toLowerCase();
-    const slug = appLogos[key];
-    const label = escapeText(String(name || 'App'));
-    return slug && slug !== 'imo'
-      ? '<img class="app-logo" src="https://cdn.simpleicons.org/'+slug+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="app-logo-fallback" aria-hidden="true">'+escapeText((name || 'A').slice(0,1).toUpperCase())+'</span>'
-      : '<span class="app-logo-fallback" aria-label="'+label+'">'+escapeText((name || 'A').slice(0,1).toUpperCase())+'</span>';
+    const normalized = appAliases[key] || key;
+    const entry = appLogos[normalized];
+    const initial = escapeText((String(name || 'A').trim().charAt(0) || 'A').toUpperCase());
+    if (!entry) return '<span class="app-logo-fallback" aria-label="'+escapeText(String(name || 'App'))+'">'+initial+'</span>';
+    const [slug,color] = entry;
+    return '<span class="app-logo-wrap"><img class="app-logo" src="https://cdn.simpleicons.org/'+slug+'/'+color+'" alt="'+escapeText(String(name || 'App'))+' logo" loading="lazy" onerror="this.parentElement.classList.add(\'icon-failed\')"><span class="app-logo-fallback" aria-hidden="true">'+initial+'</span></span>';
   }
   function renderAnalytics(analytics = {}) {
     const countries = analytics.countries || [];
