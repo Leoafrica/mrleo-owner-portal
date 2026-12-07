@@ -47,6 +47,26 @@
     $('admins-count').textContent = stats.administrators ?? 0;
     $('keys-count').textContent = stats.activeApiKeys ?? 0;
     renderAnalytics(data.analytics || {});
+    try { await loadSubadmins(); } catch(error) { $('subadmin-status').textContent=error.message || 'Unable to load subadmin accounts.'; }
+  }
+  async function loadSubadmins() {
+    const {data:{session}} = await client.auth.getSession();
+    const response = await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action:'listSubadmins'})});
+    const data = await response.json().catch(()=>({}));
+    if(!response.ok || !data.ok) throw new Error(data.error || 'Unable to load subadmins.');
+    const rows = data.subadmins || [];
+    $('subadmin-count').textContent = String(rows.length);
+    $('subadmin-list').innerHTML = rows.length ? rows.map(item =>
+      '<div class="subadmin-row"><div><b>'+escapeText(item.email)+'</b><span>Subadmin · Added '+(item.created_at ? new Date(item.created_at).toLocaleDateString() : 'date unavailable')+'</span></div><button type="button" class="remove-subadmin" data-email="'+escapeText(item.email)+'">Remove access</button></div>'
+    ).join('') : '<div class="empty-state">No subadmin accounts have been added.</div>';
+  }
+  async function ownerAction(payload) {
+    const {data:{session}} = await client.auth.getSession();
+    if(!session) throw new Error('Your session has expired. Please sign in again.');
+    const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify(payload)});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok || !data.ok) throw new Error(data.error || 'The action could not be completed.');
+    return data;
   }
   async function enter(session) {
     setError('login-error', '');
@@ -74,6 +94,28 @@
     const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin } });
     if (error) setError('login-error', error.message);
   });
+  $('subadmin-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button=$('add-subadmin-button'), email=$('subadmin-email').value.trim().toLowerCase();
+    button.disabled=true; $('subadmin-status').textContent='Adding subadmin…';
+    try { await ownerAction({action:'addSubadmin',email}); $('subadmin-email').value=''; $('subadmin-status').textContent='Subadmin access added for '+email+'.'; await loadSubadmins(); }
+    catch(error) { $('subadmin-status').textContent=error.message || 'Unable to add subadmin.'; }
+    finally { button.disabled=false; }
+  });
+  $('subadmin-list').addEventListener('click', async event => {
+    const button=event.target.closest('[data-email]');
+    if(!button) return;
+    const email=button.dataset.email;
+    if(!confirm('Remove subadmin access for '+email+'?')) return;
+    button.disabled=true; $('subadmin-status').textContent='Removing subadmin access…';
+    try { await ownerAction({action:'removeSubadmin',email}); $('subadmin-status').textContent='Subadmin access removed for '+email+'.'; await loadSubadmins(); }
+    catch(error) { $('subadmin-status').textContent=error.message || 'Unable to remove subadmin.'; button.disabled=false; }
+  });
+  document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{
+    const target=$(button.dataset.target);
+    if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.classList.add('section-focus');setTimeout(()=>target.classList.remove('section-focus'),900);}
+    closeOwnerMenu();
+  }));
   $('country-controls').addEventListener('click', async event => {
     const button=event.target.closest('[data-country]');
     if(!button) return;
@@ -93,7 +135,7 @@
   function closeOwnerMenu(){ownerDrawer.classList.remove('open');ownerBackdrop.classList.remove('show');ownerToggle.setAttribute('aria-expanded','false');}
   ownerToggle.addEventListener('click',()=>{ownerDrawer.classList.toggle('open');ownerBackdrop.classList.toggle('show');ownerToggle.setAttribute('aria-expanded',String(ownerDrawer.classList.contains('open')));});
   ownerBackdrop.addEventListener('click',closeOwnerMenu);$('owner-menu-close').addEventListener('click',closeOwnerMenu);
-  ownerDrawer.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{const target=$(button.dataset.target);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});closeOwnerMenu();}));
+
   $('signout-button').addEventListener('click', async () => { await client.auth.signOut(); showLogin(); });
   client.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_IN' && session) enter(session);
