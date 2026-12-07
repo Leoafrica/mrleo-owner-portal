@@ -96,3 +96,6 @@ footer{color:#8995a5}
   .performance-grid{grid-template-columns:1fr}
   .performance-card{padding:16px}
 }
+
+
+@media(min-width:901px){.shell:has(#login-view:not([hidden])){padding-left:30px}}
