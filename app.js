@@ -74,6 +74,7 @@
   }
   async function loadSubadmins() {
     const {data:{session}} = await client.auth.getSession();
+    if (!session) throw new Error('Your session has expired. Please sign in again.');
     const response = await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action:'listSubadmins'})});
     const data = await response.json().catch(()=>({}));
     if(!response.ok || !data.ok) throw new Error(data.error || 'Unable to load subadmins.');
@@ -91,11 +92,15 @@
     if(!response.ok || !data.ok) throw new Error(data.error || 'The action could not be completed.');
     return data;
   }
+  let activeSessionUserId = null;
   async function enter(session) {
+    if (!session?.user?.id || activeSessionUserId === session.user.id) return;
+    activeSessionUserId = session.user.id;
     setError('login-error', '');
     showDashboard();
     try { await loadDashboard(session); }
     catch (error) {
+      activeSessionUserId = null;
       showLogin();
       setError('login-error', error.message || 'Access denied.');
       if (/owner access/i.test(error.message || '')) await client.auth.signOut();
@@ -174,7 +179,9 @@
     button.disabled=true;
     $('country-action-status').textContent='Saving country setting…';
     try {
-      const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+(await client.auth.getSession()).data.session.access_token},body:JSON.stringify({action:'setCountryAvailability',country_code:button.dataset.country,country_name:button.dataset.name,enabled:next})});
+      const {data:{session}}=await client.auth.getSession();
+      if(!session) throw new Error('Your session has expired. Please sign in again.');
+      const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action:'setCountryAvailability',country_code:button.dataset.country,country_name:button.dataset.name,enabled:next})});
       const result=await response.json();
       if(!response.ok||!result.ok) throw new Error(result.error||'Unable to save setting.');
       button.dataset.enabled=String(next);button.textContent=next?'Accepting':'Stopped';button.classList.toggle('enabled',next);button.classList.toggle('disabled',!next);
@@ -190,7 +197,7 @@
   $('signout-button').addEventListener('click', async () => { await client.auth.signOut(); showLogin(); });
   client.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_IN' && session) enter(session);
-    if (event === 'SIGNED_OUT') showLogin();
+    if (event === 'SIGNED_OUT') { activeSessionUserId = null; showLogin(); }
   });
   client.auth.getSession().then(({ data }) => data.session ? enter(data.session) : showLogin());
 })();
