@@ -92,6 +92,7 @@
     $('keys-count').textContent = stats.activeApiKeys ?? 0;
     renderAnalytics(data.analytics || {});
     try { await loadSubadmins(); } catch(error) { $('subadmin-status').textContent=error.message || 'Unable to load subadmin accounts.'; }
+    try { await loadAgents(); } catch(error) { $('agent-status').textContent=error.message || 'Unable to load agent accounts.'; }
     showOwnerPage('dashboard-home');
   }
   async function loadSubadmins() {
@@ -105,6 +106,15 @@
     $('subadmin-list').innerHTML = rows.length ? rows.map(item =>
       '<div class="subadmin-row"><div><b>'+escapeText(item.email)+'</b><span>Subadmin · Added '+(item.created_at ? new Date(item.created_at).toLocaleDateString() : 'date unavailable')+'</span></div><button type="button" class="remove-subadmin" data-email="'+escapeText(item.email)+'">Remove access</button></div>'
     ).join('') : '<div class="empty-state">No subadmin accounts have been added.</div>';
+  }
+  async function loadAgents() {
+    const data = await ownerAction({action:'listAgents'});
+    const rows = data.agents || [];
+    $('agent-count').textContent = String(rows.length);
+    $('agents-count').textContent = String(rows.length);
+    $('agent-list').innerHTML = rows.length ? rows.map(item =>
+      '<div class="subadmin-row agent-row"><div><b>'+escapeText(item.full_name)+'</b><span>'+escapeText(item.email)+' · '+Number(item.customer_count||0)+' customers · '+(item.auth_user_id?'Portal activated':'Not activated')+'</span></div><button type="button" class="remove-subadmin agent-status-toggle" data-agent-id="'+escapeText(item.id)+'" data-status="'+escapeText(item.status)+'">'+(item.status==='active'?'Suspend':'Activate')+'</button></div>'
+    ).join('') : '<div class="empty-state">No agents have been registered yet.</div>';
   }
   async function ownerAction(payload) {
     const {data:{session}} = await client.auth.getSession();
@@ -143,6 +153,31 @@
     setError('login-error', '');
     const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin } });
     if (error) setError('login-error', error.message);
+  });
+  $('agent-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const button=$('add-agent-button');
+    const full_name=$('agent-name').value.trim();
+    const email=$('agent-email').value.trim().toLowerCase();
+    button.disabled=true; $('agent-status').textContent='Registering agent…';
+    try {
+      await ownerAction({action:'createAgent',full_name,email});
+      $('agent-name').value=''; $('agent-email').value='';
+      $('agent-status').textContent='Agent registered. They can activate their account using this email.';
+      await loadAgents();
+    } catch(error) { $('agent-status').textContent=error.message || 'Unable to register agent.'; }
+    finally { button.disabled=false; }
+  });
+  $('agent-list').addEventListener('click', async event => {
+    const button=event.target.closest('[data-agent-id]');
+    if(!button) return;
+    const next=button.dataset.status==='active'?'suspended':'active';
+    button.disabled=true; $('agent-status').textContent='Updating agent access…';
+    try {
+      await ownerAction({action:'setAgentStatus',agent_id:button.dataset.agentId,status:next});
+      $('agent-status').textContent=next==='active'?'Agent access activated.':'Agent access suspended.';
+      await loadAgents();
+    } catch(error) { $('agent-status').textContent=error.message || 'Unable to update agent access.'; button.disabled=false; }
   });
   $('subadmin-form').addEventListener('submit', async event => {
     event.preventDefault();
