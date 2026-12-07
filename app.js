@@ -93,6 +93,7 @@
     renderAnalytics(data.analytics || {});
     try { await loadSubadmins(); } catch(error) { $('subadmin-status').textContent=error.message || 'Unable to load subadmin accounts.'; }
     try { await loadAgents(); } catch(error) { $('agent-status').textContent=error.message || 'Unable to load agent accounts.'; }
+    try { await loadAssignmentOptions(); } catch(error) { $('assignment-status').textContent=error.message || 'Unable to load assignment options.'; }
     showOwnerPage('dashboard-home');
   }
   async function loadSubadmins() {
@@ -107,6 +108,28 @@
       '<div class="subadmin-row"><div><b>'+escapeText(item.email)+'</b><span>Subadmin · Added '+(item.created_at ? new Date(item.created_at).toLocaleDateString() : 'date unavailable')+'</span></div><button type="button" class="remove-subadmin" data-email="'+escapeText(item.email)+'">Remove access</button></div>'
     ).join('') : '<div class="empty-state">No subadmin accounts have been added.</div>';
   }
+  async function loadAssignmentOptions() {
+    const data = await ownerAction({action:'listAgentCustomers'});
+    const customers = data.customers || [];
+    const agents = (data.agents || []).filter(item => item.status === 'active');
+    $('assignment-customer').innerHTML = '<option value="">Select a customer</option>' + customers.map(item =>
+      '<option value="'+escapeText(item.id)+'" data-agent="'+escapeText(item.agent_id||'')+'">'+escapeText(item.full_name||'Customer')+' · '+escapeText(item.email||'')+'</option>'
+    ).join('');
+    $('assignment-agent').innerHTML = '<option value="">Select an active agent</option>' + agents.map(item =>
+      '<option value="'+escapeText(item.id)+'">'+escapeText(item.full_name)+' · '+escapeText(item.email)+'</option>'
+    ).join('');
+  }
+  $('reassign-customer-button').addEventListener('click', async () => {
+    const user_id=$('assignment-customer').value, agent_id=$('assignment-agent').value;
+    if(!user_id || !agent_id) { $('assignment-status').textContent='Select both a customer and an active agent.'; return; }
+    const button=$('reassign-customer-button'); button.disabled=true; $('assignment-status').textContent='Updating customer assignment…';
+    try {
+      await ownerAction({action:'reassignCustomer',user_id,agent_id});
+      $('assignment-status').textContent='Customer successfully reassigned.';
+      await loadAssignmentOptions();
+    } catch(error) { $('assignment-status').textContent=error.message || 'Unable to reassign customer.'; }
+    finally { button.disabled=false; }
+  });
   async function loadAgents() {
     const data = await ownerAction({action:'listAgents'});
     const rows = data.agents || [];
