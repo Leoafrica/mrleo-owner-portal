@@ -52,10 +52,17 @@
       </section>
 
       <section class="panel next-panel" id="performance-panel">
-        <div><p class="eyebrow">PLATFORM PERFORMANCE · LAST 30 DAYS</p><h2>Best countries</h2><p class="muted">Countries ranked by number and OTP activity.</p></div>
-        <div id="country-performance" class="module-list"><div class="muted">Loading country data…</div></div>
-        <div class="analytics-heading"><h2>Best apps</h2><p class="muted">Apps with the most number and OTP activity.</p></div>
-        <div id="app-performance" class="module-list"><div class="muted">Loading app data…</div></div>
+        <div class="performance-intro"><p class="eyebrow">PLATFORM PERFORMANCE · LAST 30 DAYS</p><h2>Performance leaders</h2><p class="muted">See which countries and apps are driving number and OTP activity.</p></div>
+        <div class="performance-grid">
+          <section class="performance-card" aria-labelledby="best-countries-title">
+            <div><h2 id="best-countries-title">Best countries</h2><p class="muted">Top countries by activity</p></div>
+            <div id="country-performance" class="module-list"><div class="muted">Loading country data…</div></div>
+          </section>
+          <section class="performance-card" aria-labelledby="best-apps-title">
+            <div><h2 id="best-apps-title">Best apps</h2><p class="muted">Top apps by activity</p></div>
+            <div id="app-performance" class="module-list"><div class="muted">Loading app data…</div></div>
+          </section>
+        </div>
       </section>
       <section class="panel next-panel" id="country-controls-panel">
         <div><p class="eyebrow">AVAILABILITY MANAGEMENT</p><h2>Country controls</h2><p class="muted">Turn off a country to stop new number requests. Existing assigned numbers remain active.</p></div>
