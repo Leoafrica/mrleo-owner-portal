@@ -256,7 +256,7 @@
     const agent=p.agent||{};
     const details=p.payout_details&&typeof p.payout_details==='object'?p.payout_details:{};
     const rawDetails=typeof p.payout_details==='string'?p.payout_details:'';
-    const wallet=details.wallet_address||details.address||rawDetails.replace(/^USDT BEP20:\\s*/i,'');
+    const wallet=details.wallet_address||details.address||rawDetails.replace(/^USDT BEP20:\s*/i,'');
     const status=String(p.status||'pending').toLowerCase();
     const actions=status==='pending'
       ? '<button class="approve" data-agent-payout="'+p.id+'" data-agent-payout-status="approved">Approve</button><button class="reject" data-agent-payout="'+p.id+'" data-agent-payout-status="rejected">Reject</button>'
