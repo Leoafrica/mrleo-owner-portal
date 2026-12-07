@@ -113,7 +113,18 @@
   });
   document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{
     const target=$(button.dataset.target);
-    if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.classList.add('section-focus');setTimeout(()=>target.classList.remove('section-focus'),900);}
+    if(target){
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      target.classList.add('section-focus');
+      setTimeout(()=>target.classList.remove('section-focus'),900);
+    }
+    if(button.closest('.owner-drawer')){
+      ownerDrawer.querySelectorAll('nav [data-target]').forEach(item=>{
+        item.classList.toggle('active',item===button);
+        if(item===button) item.setAttribute('aria-current','location');
+        else item.removeAttribute('aria-current');
+      });
+    }
     closeOwnerMenu();
   }));
   $('country-controls').addEventListener('click', async event => {
