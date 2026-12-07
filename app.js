@@ -1,6 +1,6 @@
 (() => {
   const SUPABASE_URL = 'https://boroytbohktoelzsaefh.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_2S0Wvkp-Y_7vI3r_wmnPWQ_4aUo11GM';
+  const SUPABASE_KEY = 'sb_publishable_2S0Wvkp_Y-7vI3r_wmnPWQ_4aUo11GM';
   const API_URL = SUPABASE_URL + '/functions/v1/owner-portal-api';
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
