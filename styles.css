@@ -128,3 +128,7 @@ footer{color:#8995a5}
 .empty-state{padding:18px;text-align:center;background:#fff;border:1px dashed #dce3ec;border-radius:11px;color:#8491a2;font-size:12px}
 #subadmin-status{min-height:18px;margin-top:10px;font-size:12px}
 @media(max-width:700px){.management-grid{grid-template-columns:1fr}.management-card{padding:16px}.subadmin-form-row{align-items:stretch;flex-direction:column}.subadmin-form-row .primary{width:100%}.subadmin-row{align-items:flex-start;flex-direction:column}.remove-subadmin{width:100%}.setting-link{align-items:flex-start;flex-direction:column}.setting-link button{width:100%}}
+
+
+.owner-drawer nav button.active{background:#263a55;color:#fff;border-color:#3b5270}
+.owner-drawer nav button:focus-visible{outline:2px solid #b9d9f4;outline-offset:2px}
