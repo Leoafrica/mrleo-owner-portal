@@ -11,18 +11,40 @@
   const showLogin = () => { loginView.hidden = false; dashboardView.hidden = true; };
   const showDashboard = () => { loginView.hidden = true; dashboardView.hidden = false; };
 
+  function countryFlag(code, name) {
+    const aliases = {'nigeria':'NG','united states':'US','usa':'US','united kingdom':'GB','uk':'GB','ghana':'GH','kenya':'KE','south africa':'ZA','india':'IN','canada':'CA','australia':'AU','germany':'DE','france':'FR','spain':'ES','italy':'IT','netherlands':'NL','philippines':'PH','indonesia':'ID','pakistan':'PK','bangladesh':'BD','turkey':'TR','brazil':'BR','mexico':'MX','china':'CN','japan':'JP','singapore':'SG','united arab emirates':'AE','uae':'AE','egypt':'EG','cameroon':'CM','ivory coast':'CI','cote d’ivoire':'CI','cote d\'ivoire':'CI','tanzania':'TZ','uganda':'UG','rwanda':'RW','senegal':'SN','morocco':'MA','ethiopia':'ET'};
+    let value = String(code || '').trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(value)) value = aliases[String(name || '').trim().toLowerCase()] || '';
+    if (!value) return '🌐';
+    return String.fromCodePoint(...[...value].map(ch => 127397 + ch.charCodeAt(0)));
+  }
+  const appLogos = {
+    facebook:'facebook', whatsapp:'whatsapp', tiktok:'tiktok', telegram:'telegram',
+    instagram:'instagram', wechat:'wechat', imo:'imo', google:'google',
+    youtube:'youtube', twitter:'x', x:'x', snapchat:'snapchat',
+    discord:'discord', signal:'signal', viber:'viber', line:'line',
+    messenger:'messenger', spotify:'spotify', netflix:'netflix'
+  };
+  function appLogo(name) {
+    const key = String(name || '').trim().toLowerCase();
+    const slug = appLogos[key];
+    const label = escapeText(String(name || 'App'));
+    return slug && slug !== 'imo'
+      ? '<img class="app-logo" src="https://cdn.simpleicons.org/'+slug+'" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="app-logo-fallback" aria-hidden="true">'+escapeText((name || 'A').slice(0,1).toUpperCase())+'</span>'
+      : '<span class="app-logo-fallback" aria-label="'+label+'">'+escapeText((name || 'A').slice(0,1).toUpperCase())+'</span>';
+  }
   function renderAnalytics(analytics = {}) {
     const countries = analytics.countries || [];
     const apps = analytics.apps || [];
     $('country-performance').innerHTML = countries.length ? countries.slice(0,10).map((item,i) =>
-      '<div><b>'+(i+1)+'. '+escapeText(item.country_name)+'</b><span>'+Number(item.uses_30d||0)+' activity events · '+Number(item.apps||0)+' apps</span></div>'
+      '<div class="analytics-item country-analytics-item"><span class="country-flag" aria-hidden="true">'+countryFlag(item.country_code,item.country_name)+'</span><div class="analytics-copy"><b>'+(i+1)+'. '+escapeText(item.country_name)+'</b><span>'+Number(item.uses_30d||0)+' activity events · '+Number(item.apps||0)+' apps</span></div></div>'
     ).join('') : '<div class="muted">No country activity recorded yet.</div>';
     $('app-performance').innerHTML = apps.length ? apps.slice(0,10).map((item,i) =>
-      '<div><b>'+(i+1)+'. '+escapeText(item.app)+'</b><span>'+Number(item.uses_30d||0)+' activity events</span></div>'
+      '<div class="analytics-item app-analytics-item">'+appLogo(item.app)+'<div class="analytics-copy"><b>'+(i+1)+'. '+escapeText(item.app)+'</b><span>'+Number(item.uses_30d||0)+' activity events</span></div></div>'
     ).join('') : '<div class="muted">No app activity recorded yet.</div>';
     const controls = analytics.countryControls || countries;
     $('country-controls').innerHTML = controls.length ? controls.map(item =>
-      '<div class="country-control-row"><div><b>'+escapeText(item.country_name)+'</b><span>'+Number(item.range_count||0)+' ranges · '+Number(item.uses_30d||0)+' recent events</span></div><button class="country-toggle '+(item.enabled?'enabled':'disabled')+'" data-country="'+escapeText(item.country_code)+'" data-name="'+escapeText(item.country_name)+'" data-enabled="'+String(item.enabled)+'">'+(item.enabled?'Accepting':'Stopped')+'</button></div>'
+      '<div class="country-control-row"><div class="country-control-identity"><span class="country-flag" aria-hidden="true">'+countryFlag(item.country_code,item.country_name)+'</span><div><b>'+escapeText(item.country_name)+'</b><span>'+Number(item.range_count||0)+' ranges · '+Number(item.uses_30d||0)+' recent events</span></div></div><button class="country-toggle '+(item.enabled?'enabled':'disabled')+'" data-country="'+escapeText(item.country_code)+'" data-name="'+escapeText(item.country_name)+'" data-enabled="'+String(item.enabled)+'">'+(item.enabled?'Accepting':'Stopped')+'</button></div>'
     ).join('') : '<div class="muted">No country ranges were returned by the provider.</div>';
   }
   function escapeText(value) {
