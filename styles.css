@@ -131,4 +131,6 @@ footer{color:#8995a5}
 
 
 .owner-drawer nav button.active{background:#263a55;color:#fff;border-color:#3b5270}
-.owner-drawer nav button:focus-visible{outline:2px solid #b9d9f4;outline-offset:2px}
+
+/* Keep all sections marked hidden out of layout, even when component styles set display. */
+[hidden]{display:none!important}
