@@ -89,6 +89,11 @@
     } catch(error) {$('country-action-status').textContent=error.message||'Unable to save country setting.';}
     finally {button.disabled=false;}
   });
+  const ownerDrawer=$('owner-drawer'), ownerBackdrop=$('owner-menu-backdrop'), ownerToggle=$('owner-menu-toggle');
+  function closeOwnerMenu(){ownerDrawer.classList.remove('open');ownerBackdrop.classList.remove('show');ownerToggle.setAttribute('aria-expanded','false');}
+  ownerToggle.addEventListener('click',()=>{ownerDrawer.classList.toggle('open');ownerBackdrop.classList.toggle('show');ownerToggle.setAttribute('aria-expanded',String(ownerDrawer.classList.contains('open')));});
+  ownerBackdrop.addEventListener('click',closeOwnerMenu);$('owner-menu-close').addEventListener('click',closeOwnerMenu);
+  ownerDrawer.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{const target=$(button.dataset.target);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});closeOwnerMenu();}));
   $('signout-button').addEventListener('click', async () => { await client.auth.signOut(); showLogin(); });
   client.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_IN' && session) enter(session);
