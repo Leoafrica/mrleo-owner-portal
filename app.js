@@ -48,6 +48,7 @@
     $('keys-count').textContent = stats.activeApiKeys ?? 0;
     renderAnalytics(data.analytics || {});
     try { await loadSubadmins(); } catch(error) { $('subadmin-status').textContent=error.message || 'Unable to load subadmin accounts.'; }
+    showOwnerPage('performance-panel');
   }
   async function loadSubadmins() {
     const {data:{session}} = await client.auth.getSession();
