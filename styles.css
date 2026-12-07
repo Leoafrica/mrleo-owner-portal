@@ -203,3 +203,6 @@ footer{color:#927d60!important}
 #owner-announcement-form{max-width:760px;display:grid;gap:9px}
 #owner-announcement-form textarea{width:100%;resize:vertical}
 @media(max-width:700px){.owner-row{align-items:stretch;flex-direction:column}.owner-actions{justify-content:stretch}.owner-actions button{flex:1}.owner-module{padding:17px}}
+
+/* Keep every owner menu item reachable on short mobile screens. */
+.owner-drawer nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:18px;-webkit-overflow-scrolling:touch}
