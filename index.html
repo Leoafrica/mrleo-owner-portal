@@ -32,7 +32,7 @@
 
     <section id="dashboard-view" hidden>
       <div class="owner-menu-backdrop" id="owner-menu-backdrop"></div>
-      <aside class="owner-drawer" id="owner-drawer" aria-label="Owner navigation"><div class="drawer-heading"><div class="brand-mark small">M</div><strong>OWNER CONSOLE</strong><button type="button" id="owner-menu-close" aria-label="Close menu">×</button></div><nav><button data-target="performance-panel">Performance overview</button><button data-target="country-performance">Best countries</button><button data-target="app-performance">Best apps</button><button data-target="country-controls-panel">Country controls</button></nav><div class="drawer-foot">Owner access only</div></aside>
+      <aside class="owner-drawer" id="owner-drawer" aria-label="Owner navigation"><div class="drawer-heading"><div class="brand-mark small">M</div><strong>OWNER CONSOLE</strong><button type="button" id="owner-menu-close" aria-label="Close menu">×</button></div><nav><button data-target="performance-panel">Performance overview</button><button data-target="country-performance-card">Best countries</button><button data-target="app-performance-card">Best apps</button><button data-target="country-controls-panel">Country controls</button><button data-target="management-panel">Management tools</button></nav><div class="drawer-foot">Owner access only</div></aside>
       <header class="topbar">
         <div class="brand"><button type="button" class="owner-menu-toggle" id="owner-menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="brand-mark small">M</div><div><strong>MRLEO DIGITAL</strong><small>OWNER CONTROL CENTRE</small></div></div>
         <button id="signout-button" class="secondary compact">Sign out</button>
@@ -54,13 +54,32 @@
       <section class="panel next-panel" id="performance-panel">
         <div class="performance-intro"><p class="eyebrow">PLATFORM PERFORMANCE · LAST 30 DAYS</p><h2>Performance leaders</h2><p class="muted">See which countries and apps are driving number and OTP activity.</p></div>
         <div class="performance-grid">
-          <section class="performance-card" aria-labelledby="best-countries-title">
+          <section class="performance-card" id="country-performance-card" aria-labelledby="best-countries-title">
             <div><h2 id="best-countries-title">Best countries</h2><p class="muted">Top countries by activity</p></div>
             <div id="country-performance" class="module-list"><div class="muted">Loading country data…</div></div>
           </section>
-          <section class="performance-card" aria-labelledby="best-apps-title">
+          <section class="performance-card" id="app-performance-card" aria-labelledby="best-apps-title">
             <div><h2 id="best-apps-title">Best apps</h2><p class="muted">Top apps by activity</p></div>
             <div id="app-performance" class="module-list"><div class="muted">Loading app data…</div></div>
+          </section>
+        </div>
+      </section>
+      <section class="panel next-panel" id="management-panel">
+        <div class="section-heading"><p class="eyebrow">OWNER MANAGEMENT</p><h2>Management tools</h2><p class="muted">Manage authorized subadmin access and platform availability.</p></div>
+        <div class="management-grid">
+          <section class="management-card" aria-labelledby="subadmin-title">
+            <div class="management-card-head"><div><h3 id="subadmin-title">Subadmin access</h3><p class="muted">Grant or remove withdrawal-management access by email.</p></div><span class="management-count" id="subadmin-count">—</span></div>
+            <form id="subadmin-form" class="subadmin-form">
+              <label for="subadmin-email">Subadmin email address</label>
+              <div class="subadmin-form-row"><input id="subadmin-email" type="email" placeholder="admin@example.com" required><button class="primary compact" id="add-subadmin-button" type="submit">Add subadmin</button></div>
+            </form>
+            <p id="subadmin-status" class="muted" role="status"></p>
+            <div id="subadmin-list" class="subadmin-list"><div class="muted">Loading subadmin accounts…</div></div>
+          </section>
+          <section class="management-card" aria-labelledby="platform-settings-title">
+            <div><h3 id="platform-settings-title">Platform settings</h3><p class="muted">Control which countries can accept new number requests.</p></div>
+            <div class="setting-link"><div><b>Country availability</b><span>Enable or stop countries for new assignments</span></div><button class="secondary compact" type="button" data-target="country-controls-panel">Open settings</button></div>
+            <div class="setting-note"><b>Owner security</b><span>Only owner-authorized sessions can access these controls. Changes are validated by the server.</span></div>
           </section>
         </div>
       </section>
