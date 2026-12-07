@@ -54,3 +54,15 @@ body{background:#f4f6fa;color:#182230}.shell{width:100%;max-width:none;margin:0;
 #country-performance-card .module-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #country-performance-card .module-list>div{min-width:0;min-height:88px;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:360px){#country-performance-card .module-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#country-performance-card .module-list>div{padding:11px}}
+
+
+/* Country flags and service logos in analytics cards. */
+.analytics-item{display:flex;align-items:center;gap:11px;min-width:0}
+.country-flag{display:grid;place-items:center;flex:none;width:34px;height:34px;font-size:23px;line-height:1}
+.analytics-copy{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.analytics-copy b{overflow-wrap:anywhere}
+.app-logo,.app-logo-fallback{width:34px;height:34px;flex:none;border-radius:10px}
+.app-logo{object-fit:contain;background:#fff;padding:5px;border:1px solid #e6ebf1}
+.app-logo-fallback{display:none;place-items:center;background:#e9eff6;color:#263c58;font-size:14px;font-weight:800}
+.country-control-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.country-control-identity>div{min-width:0}
